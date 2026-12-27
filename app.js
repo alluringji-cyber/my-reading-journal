@@ -4,10 +4,12 @@ import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, q
 
 // Firebase Console에서 만든 웹 앱의 설정값으로 아래 객체를 교체하세요.
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBctEIQo1ti-6uVwXPGVM8vhhaU9lxfK6g",
+  authDomain: "my-reading-journal-bedc4.firebaseapp.com",
+  projectId: "my-reading-journal-bedc4",
+  storageBucket: "my-reading-journal-bedc4.firebasestorage.app",
+  messagingSenderId: "429247283056",
+  appId: "1:429247283056:web:3dfdece23570ca2a5499b5"
 };
 const configured = !Object.values(firebaseConfig).some(v => v.startsWith("YOUR_"));
 const $ = id => document.getElementById(id);
