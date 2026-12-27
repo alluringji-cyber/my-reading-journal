@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="나만의 독서 기록장">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>나의 독서 기록장</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><p class="eyebrow">MY READING JOURNAL</p><h1>나의 책장</h1></div>
+      <button id="loginBtn" class="quiet">Google 로그인</button>
+    </header>
+    <section class="intro">
+      <p>읽은 책을 기록하고,<br>그때의 생각을 오래 간직하세요.</p>
+      <div class="stats"><strong id="bookCount">0</strong><span>권의 기록</span></div>
+    </section>
+    <section class="toolbar">
+      <input id="searchInput" type="search" placeholder="책 제목 검색" aria-label="책 제목 검색">
+      <button id="addBtn" class="primary">＋ 기록하기</button>
+    </section>
+    <section id="bookList" class="book-list" aria-live="polite"></section>
+    <p id="emptyState" class="empty">아직 기록한 책이 없어요.<br>첫 번째 독서 기록을 남겨보세요.</p>
+    <footer>당신이 읽은 문장과 생각들이 모이는 곳</footer>
+  </main>
+
+  <dialog id="editor">
+    <form id="bookForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">A NEW NOTE</p><h2 id="formHeading">독서 기록</h2></div><button type="button" id="closeBtn" class="quiet">닫기</button></div>
+      <input type="hidden" id="bookId">
+      <label>책 제목<input id="title" required maxlength="120" placeholder="책 제목을 입력하세요"></label>
+      <label>읽은 날짜<input id="readDate" type="date" required></label>
+      <label>내용 요약<textarea id="summary" rows="4" placeholder="책의 핵심 내용이나 인상 깊었던 부분"></textarea></label>
+      <label>나의 생각<textarea id="thoughts" rows="5" placeholder="읽으며 떠오른 생각, 질문, 감정을 자유롭게 적어보세요."></textarea></label>
+      <button class="primary save" type="submit">저장하기</button>
+    </form>
+  </dialog>
+
+  <dialog id="detail">
+    <article class="detail-content">
+      <div class="dialog-head"><p class="eyebrow">READING NOTE</p><button id="detailClose" class="quiet">닫기</button></div>
+      <p id="detailDate" class="date"></p><h2 id="detailTitle"></h2>
+      <h3>내용 요약</h3><p id="detailSummary" class="detail-text"></p>
+      <h3>나의 생각</h3><p id="detailThoughts" class="detail-text"></p>
+      <div class="detail-actions"><button id="editBtn" class="secondary">수정</button><button id="deleteBtn" class="danger">삭제</button></div>
+    </article>
+  </dialog>
+  <div id="notice" role="status" class="notice"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

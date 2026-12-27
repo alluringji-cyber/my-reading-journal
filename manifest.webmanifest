@@ -1,0 +1,10 @@
+{
+  "name": "나의 독서 기록장",
+  "short_name": "독서 기록장",
+  "description": "읽은 책과 나의 생각을 기록하는 공간",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e8",
+  "theme_color": "#f6f1e8",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
